@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fichas de venta Longines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegante y sereno, como un vendedor experto que habla bajo y seguro.
+   IDEA: el estuche-libreto que acompaña a un reloj: tarjeta de mostrador con argumentos.
+   PICTURE: la propia herramienta: botón de escaneo grande y la ficha abierta.
+   COLOUR and TYPE: blanco, tinta casi negra, plano gris acero, un azul profundo de esfera como acento. Cormorant + Inter.
+   LAYOUT: una columna de mostrador en móvil, dos columnas (lista + ficha) en tablet. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121417);--ink:light-dark(#15171a,#eceef1);--soft:light-dark(#5b616a,#a6adb7);--plane:light-dark(#eef0f2,#1d2126);--line:light-dark(#d9dde2,#2c3138);--acc:light-dark(#1f3f73,#8fb3ec);--acc-ink:light-dark(#fff,#0e1420);--warn:light-dark(#8a4b00,#f0b46a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,6vw,44px)}h2{font-size:clamp(28px,5vw,38px)}h3{font-size:21px;margin:22px 0 8px}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{padding:20px max(4vw,16px) 0;max-width:1240px;margin:auto}
+header p{margin:6px 0 0;color:var(--soft)}
+.wrap{max-width:1240px;margin:auto;padding:16px max(4vw,16px) 48px;display:grid;gap:24px}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}.side{position:sticky;top:16px}}
+.scan{background:var(--plane);border-radius:18px;padding:18px;display:grid;gap:12px}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border:0;border-radius:14px;background:var(--acc);color:var(--acc-ink);font-weight:600;font-size:18px}
+.big svg{width:26px;height:26px}
+.row{display:flex;gap:8px}
+input[type=search],input[type=text]{flex:1;min-height:48px;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.ghost{min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-weight:500}
+.hint{font-size:13px;color:var(--soft);margin:0}
+.msg{font-size:14px;padding:10px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.msg b{font-weight:600}
+#camwrap{position:relative;display:grid;gap:8px}#camwrap[hidden]{display:none}
+#vid{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:#000}
+.aim{position:absolute;left:12%;right:12%;top:30%;height:22%;border:2px solid #fff;border-radius:8px;box-shadow:0 0 0 999px rgba(0,0,0,.25);pointer-events:none;clip-path:none}
+.photo{display:flex;align-items:center;justify-content:center;text-align:center}
+#preview{max-width:100%;border-radius:10px;display:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{min-height:36px;padding:0 12px;border-radius:99px;border:1px solid var(--line);background:var(--bg);font-size:14px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:2px}
+.list button{width:100%;text-align:left;border:0;background:none;padding:12px 6px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;min-height:52px}
+.list button:hover,.list button[aria-current=true]{background:var(--plane)}
+.list small{color:var(--soft);white-space:nowrap}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.meta{color:var(--soft);font-size:14px;margin:6px 0 0}
+.pitch{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(22px,3.4vw,27px);line-height:1.3;margin:18px 0 6px;padding:16px 18px;background:var(--plane);border-radius:12px}
+.args{counter-reset:a;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.args li{counter-increment:a;padding-left:38px;position:relative}
+.args li::before{content:counter(a);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--acc);color:var(--acc-ink);font-size:13px;font-weight:600;display:grid;place-items:center}
+.args b{font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--soft);width:42%;padding-right:12px}
+.obj{display:grid;gap:10px}
+.obj div{padding:12px 14px;border-left:3px solid var(--acc);background:var(--plane);border-radius:0 10px 10px 0}
+.obj p{margin:4px 0 0}
+.flag{font-size:13px;color:var(--warn);margin-top:18px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:13px;padding:3px 10px;border-radius:99px;background:var(--plane)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.hist{font-size:14px}
+.hist li{padding:6px 0;border-bottom:1px solid var(--line);list-style:none}
+.hist ul{padding:0;margin:8px 0 0}
+a{color:var(--acc)}
+.dial{width:96px;height:96px;flex:none}
+.top{display:flex;gap:16px;align-items:center}
+@media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Fichas de venta Longines</h1>
+  <p>Escanea la etiqueta o escribe la referencia y te digo qué contarle al cliente.</p>
+</header>
+<div class="wrap">
+  <aside class="side">
+    <div class="scan">
+      <button class="big" id="live" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3M7 8v8M10 8v8M13 8v8M17 8v8"/></svg>
+        Escanear etiqueta
+      </button>
+      <div id="camwrap" hidden><video id="vid" playsinline muted autoplay></video><div class="aim"></div><button class="ghost" id="stop" type="button">Cerrar cámara</button></div>
+      <label class="ghost photo" for="cam">Hacer una foto de la etiqueta</label>
+      <input id="cam" type="file" accept="image/*" capture="environment" hidden>
+      <img id="preview" alt="Foto de la etiqueta">
+      <div class="row">
+        <input id="q" type="search" placeholder="Ref. (L2.793.4.92.6) o nombre" autocomplete="off" enterkeyhint="search">
+      </div>
+      <div class="row">
+        <input id="serial" type="text" inputmode="numeric" placeholder="Nº de serie (opcional)" autocomplete="off">
+        <button class="ghost" id="save">Guardar</button>
+      </div>
+      <div id="msg" class="msg" hidden></div>
+      <p class="hint">La foto abre la cámara del móvil y lee el código de barras. Si la etiqueta no trae la referencia en el código, escríbela a mano: con los 5 primeros caracteres (L2.793) basta.</p>
+    </div>
+    <div class="chips" id="chips"></div>
+    <ul class="list" id="list"></ul>
+    <details class="hist" id="histbox"><summary>Historial de escaneos</summary><ul id="hist"></ul></details>
+  </aside>
+  <main id="view"></main>
+</div>
+
+<script src="https://unpkg.com/@zxing/library@0.21.3/umd/index.min.js"></script>
+<script>
+{
+const D=[
+{id:"master",n:"Master Collection",c:"Clásico",tag:["Automático","Fases lunares","Icono de la casa"],
+ p:["L2.793","L2.893","L2.909","L2.919","L2.759","L2.773","L2.673","L2.628","L2.518","L2.357","L2.257","L2.128"],
+ who:"Cliente que busca su primer reloj suizo bueno o un clásico para toda la vida: profesionales, regalos de graduación, aniversarios, bodas.",
+ pitch:"Es el gran clásico de Longines: la esfera con grabado de grano de cebada, las agujas azuladas y un movimiento automático suizo. Se lleva igual con traje que con vaqueros.",
+ a:[["Diseño de relojería tradicional","esfera tipo barleycorn (grano de cebada), números o índices aplicados y agujas azuladas, detalles que suelen verse en relojes mucho más caros."],
+    ["Complicaciones útiles","según la versión: fecha, día-fecha, fases lunares, cronógrafo o GMT. Las fases lunares son el detalle que más enamora al tocarlo."],
+    ["Movimiento automático moderno","las versiones actuales llevan calibres de la familia L888/L899 con reserva de marcha de unas 72 h: puede dejarlo el fin de semana y el lunes sigue en hora."],
+    ["Tallas para todos","de 25,5 a 42 mm aprox.: hay Master para muñeca femenina y masculina, ideal para relojes de pareja."]],
+ t:[["Movimiento","Automático (calibres L888/L899 en versiones recientes)"],["Reserva de marcha","≈ 72 h en calibres recientes"],["Cristal","Zafiro antirreflejos"],["Hermeticidad","30 m"],["Tamaños","25,5 · 29 · 34 · 36 · 38,5 · 40 · 42 mm (según ref.)"]],
+ o:[["“Es caro”","Piense en coste por año: es un automático suizo pensado para durar décadas y pasar a la siguiente generación."],["“¿Por qué no un Tissot?”","Comparten grupo, pero aquí tiene acabados de esfera, agujas azuladas y una herencia de lujo clásico que se notan al tenerlo en la mano."],["“No sé si automático”","Con 72 h de reserva no tiene que darle cuerda a diario; y si lo prefiere, hay Master con fases lunares muy fáciles de leer."]],
+ x:["La Grande Classique (si quiere más fino)","Record (si valora la certificación de cronómetro)"]},
+{id:"spirit",n:"Spirit",c:"Deportivo",tag:["Cronómetro COSC","Aviación","Zulu Time GMT"],
+ p:["L3.810","L3.811","L3.410","L3.820","L3.821","L3.812","L3.802","L3.803"],
+ who:"Viajero, amante de la aviación o del estilo militar/piloto. Gente que quiere un deportivo con historia, no solo un buzo.",
+ pitch:"Spirit rinde homenaje a los pioneros de la aviación que confiaron en Longines. Todos son cronómetros certificados y llevan espiral de silicio: precisión y resistencia magnética para el día a día.",
+ a:[["Cronómetro certificado","cada Spirit pasa la certificación COSC: precisión controlada oficialmente, un argumento muy fuerte en esta franja."],
+    ["Espiral de silicio","resiste los campos magnéticos (móvil, portátil, bolsos con imán) y mantiene la precisión más tiempo."],
+    ["Historia real","Longines equipó a aviadores como Charles Lindbergh y Amelia Earhart; el Spirit nace de ese legado."],
+    ["Versión Zulu Time","GMT con bisel de 24 h y aguja local saltante: perfecto para quien viaja o trabaja con otros husos."]],
+ t:[["Movimiento","Automático, cronómetro COSC, espiral de silicio"],["Reserva de marcha","≈ 72 h (según calibre)"],["Cristal","Zafiro antirreflejos"],["Hermeticidad","100 m"],["Tamaños","37 · 39 · 40 · 42 mm (según ref.); versiones en titanio"]],
+ o:[["“Prefiero un buzo”","El Spirit tiene 100 m: vale para nadar. Lo que gana es precisión certificada y un estilo menos visto."],["“¿Qué es el Zulu Time?”","Zulu es la hora universal de los pilotos: con un vistazo ve la hora de casa y la de destino."]],
+ x:["HydroConquest GMT","Heritage Avigation BigEye"]},
+{id:"hydro",n:"HydroConquest",c:"Deportivo",tag:["Buceo 300 m","Bisel cerámico","Uso diario"],
+ p:["L3.780","L3.781","L3.782","L3.783","L3.883","L3.790","L3.890","L3.370"],
+ who:"Cliente activo, primer reloj deportivo de calidad, regalo para alguien que nada, navega o viaja. Muy buena opción si duda entre marcas deportivas.",
+ pitch:"Es el buceador de Longines: 300 metros, bisel de cerámica que no se raya y un automático con unas 72 horas de reserva. Un reloj para todo, del mar a la oficina.",
+ a:[["Hecho para el agua","300 m de hermeticidad, corona roscada y bisel giratorio unidireccional de seguridad."],
+    ["Bisel cerámico","mantiene el color y no se raya con el uso diario."],
+    ["Muchos colores y tallas","esferas negras, azules, verdes, grises...; 39, 41 y 43 mm aprox., y versión GMT y cronógrafo."],
+    ["Calidad-precio","acabados y movimiento de alta gama en la puerta de entrada al lujo deportivo."]],
+ t:[["Movimiento","Automático (L888 en versiones recientes); cronógrafo y GMT disponibles"],["Reserva de marcha","≈ 72 h"],["Cristal","Zafiro antirreflejos"],["Hermeticidad","300 m"],["Bisel","Cerámica, unidireccional"],["Tamaños","32 · 39 · 41 · 43 mm (según ref.)"]],
+ o:[["“Lo veo parecido a otros buzos”","Pruébelo: el bisel cerámico, el peso y el brazalete se sienten de otra categoría al mismo precio."],["“No buceo”","Por eso es ideal: si aguanta 300 m, aguanta piscina, ducha y vida diaria sin preocupaciones."]],
+ x:["Legend Diver (si busca vintage)","Spirit (si busca precisión certificada)"]},
+{id:"conquest",n:"Conquest",c:"Deportivo",tag:["Deportivo elegante","Espiral de silicio","100 m"],
+ p:["L3.720","L3.830","L3.430","L3.520","L3.320","L3.835","L3.776","L3.777","L3.778"],
+ who:"Quien quiere un solo reloj que valga para todo: deportivo pero discreto, con brazalete integrado y aire moderno.",
+ pitch:"El Conquest es el deportivo-chic de Longines: esfera muy cuidada, 100 metros y movimiento automático con espiral de silicio. Uno de esos relojes que se lleva a diario sin pensar.",
+ a:[["Versátil","pasa del gimnasio a una cena; brazalete de acero cómodo con ajuste fácil."],
+    ["Tecnología actual","generación reciente con calibre L888 y espiral de silicio, antimagnética y con unas 72 h de reserva."],
+    ["Línea con historia","Conquest es un nombre de la casa desde los años 50."],
+    ["Tallas unisex","34, 38 y 41 mm aprox.: muy buena opción para mujer que quiere un deportivo."]],
+ t:[["Movimiento","Automático, espiral de silicio (versiones recientes)"],["Reserva de marcha","≈ 72 h"],["Cristal","Zafiro antirreflejos"],["Hermeticidad","100 m"],["Tamaños","34 · 38 · 41 mm aprox."]],
+ o:[["“¿Diferencia con HydroConquest?”","HydroConquest es buceador puro; Conquest es más fino y elegante, sin bisel giratorio, para quien no necesita buceo."]],
+ x:["HydroConquest","Conquest V.H.P. (si prefiere cuarzo de alta precisión)"]},
+{id:"vhp",n:"Conquest V.H.P.",c:"Deportivo",tag:["Cuarzo alta precisión","Calendario perpetuo","Sin mantenimiento"],
+ p:["L3.716","L3.717","L3.726","L3.727","L3.316","L3.326"],
+ who:"Cliente práctico, ingeniero, quien no quiere ajustar nunca el reloj o alterna varios relojes y odia ponerlos en hora.",
+ pitch:"V.H.P. significa Very High Precision: un cuarzo con una precisión de unos ±5 segundos al año, calendario perpetuo y un sistema que recoloca las agujas solo tras un golpe.",
+ a:[["Precisión excepcional","≈ ±5 s/año, muy por encima de un cuarzo normal."],
+    ["Calendario perpetuo","la fecha tiene en cuenta meses cortos y años bisiestos."],
+    ["Detección de posición de agujas","si recibe un golpe o un campo magnético, las agujas vuelven a su sitio solas."],
+    ["Larga autonomía","pila de larga duración y aviso de fin de vida de pila."]],
+ t:[["Movimiento","Cuarzo V.H.P. con calendario perpetuo"],["Precisión","≈ ±5 s/año"],["Cristal","Zafiro antirreflejos"],["Hermeticidad","50 m (según ref.)"],["Tamaños","34 · 41 · 43 mm aprox."]],
+ o:[["“Cuarzo es de gama baja”","Este no: es un cuarzo de alta precisión con funciones que solo tiene la relojería de alto nivel."]],
+ x:["Conquest automático"]},
+{id:"ultra",n:"Ultra-Chron",c:"Deportivo",tag:["Alta frecuencia","Cronómetro","Buceo 300 m"],
+ p:["L2.836","L2.837"],
+ who:"Coleccionista o cliente que ya tiene relojes y busca algo técnico y con historia: valora la precisión y lo vintage.",
+ pitch:"El Ultra-Chron recupera el reloj de alta frecuencia de Longines de los años 60: su movimiento late a 36.000 alternancias por hora, y eso se traduce en una precisión certificada superior.",
+ a:[["Alta frecuencia","5 Hz (36.000 a/h): el segundero barre más suave y la marcha es más estable."],
+    ["Precisión certificada","certificación de cronómetro, argumento de máximo nivel técnico."],
+    ["Herencia auténtica","reedición de un modelo histórico de 1968."],
+    ["Buceo","300 m y bisel unidireccional."]],
+ t:[["Movimiento","Automático alta frecuencia 5 Hz, cronómetro"],["Cristal","Zafiro"],["Hermeticidad","300 m"],["Tamaño","≈ 43 mm (según ref.)"]],
+ o:[["“¿Por qué pagar más que un HydroConquest?”","Por el movimiento: alta frecuencia certificada es otra categoría técnica y una pieza con más historia."]],
+ x:["Legend Diver","Spirit"]},
+{id:"legend",n:"Legend Diver",c:"Heritage",tag:["Vintage","Bisel interior","Coleccionista"],
+ p:["L3.774","L3.764","L3.374"],
+ who:"Amante del estilo vintage de los 60, cliente creativo, quien quiere un buceador diferente.",
+ pitch:"El Legend Diver reproduce un buceador de Longines de los años 60 con bisel giratorio interior que se maneja con la segunda corona. Un diseño con muchísima personalidad.",
+ a:[["Diseño icónico","doble corona y bisel interior: se reconoce a distancia."],
+    ["Herencia","inspirado en el original de 1960 (estilo super-compressor)."],
+    ["Tallas","36, 39 y 42 mm aprox.: la de 36/39 funciona muy bien en muñeca femenina."],
+    ["Funcional","300 m de hermeticidad."]],
+ t:[["Movimiento","Automático"],["Cristal","Zafiro"],["Hermeticidad","300 m"],["Tamaños","36 · 39 · 42 mm aprox."]],
+ o:[["“¿Para qué dos coronas?”","Una es para la hora y otra para girar el bisel interior: más protegido de golpes que uno exterior."]],
+ x:["HydroConquest","Ultra-Chron"]},
+{id:"heritage",n:"Heritage (Avigation, Pilot, Classic)",c:"Heritage",tag:["Reediciones","Aviación","Historia"],
+ p:["L2.816","L2.838","L2.330","L2.828","L2.795","L2.835","L2.812","L2.802"],
+ who:"Cliente que se emociona con las historias: aviación, años 30-50, piezas con alma. También coleccionistas.",
+ pitch:"La línea Heritage reedita relojes del archivo de Longines, la marca con uno de los archivos más completos de la relojería. Cada pieza tiene detrás una historia real.",
+ a:[["Historia documentada","Longines conserva registros de producción desde el siglo XIX: puede contarle de qué modelo histórico viene."],
+    ["Aviación","Avigation BigEye y Pilot Majetek nacen de relojes de piloto y cronógrafos de los años 30."],
+    ["Estética vintage con tecnología actual","diseño de época, movimiento moderno y cristal de zafiro."],
+    ["Pieza de conversación","no es un reloj que lleve todo el mundo."]],
+ t:[["Movimiento","Automático (cronógrafo en muchas referencias)"],["Cristal","Zafiro (abombado en varias)"],["Tamaños","38,5 a 43 mm aprox. (según ref.)"]],
+ o:[["“Es muy vintage”","Precisamente: el diseño es histórico pero dentro es un reloj actual, con garantía y fiabilidad de hoy."]],
+ x:["Spirit","Master Collection"]},
+{id:"record",n:"Record",c:"Clásico",tag:["Cronómetro COSC","Espiral de silicio","Vestir"],
+ p:["L2.820","L2.821","L2.320","L2.321","L2.120"],
+ who:"Cliente exigente con lo técnico pero de gusto clásico; reloj de vestir para hombre y mujer.",
+ pitch:"Record fue la primera colección de Longines en que todos los relojes son cronómetros certificados con espiral de silicio: un clásico elegante con precisión garantizada.",
+ a:[["Cronómetro certificado","certificación COSC en toda la colección."],
+    ["Espiral de silicio monocristalino","antimagnética y estable en el tiempo."],
+    ["Elegancia sobria","esfera limpia, perfecto con traje."],
+    ["Tallas","de 26 a 40 mm aprox."]],
+ t:[["Movimiento","Automático, cronómetro COSC, espiral de silicio"],["Cristal","Zafiro antirreflejos"],["Hermeticidad","30 m"],["Tamaños","26 · 30 · 38,5 · 40 mm aprox."]],
+ o:[["“¿Diferencia con Master?”","Master tiene más complicaciones y detalles; Record es más puro y cada pieza tiene precisión certificada."]],
+ x:["Master Collection","Elegant"]},
+{id:"elegant",n:"Elegant Collection",c:"Elegante",tag:["Automático","Vestir","Pareja"],
+ p:["L4.910","L4.810","L4.310","L4.309","L4.787"],
+ who:"Cliente que quiere un automático elegante y discreto, muy buena opción para relojes de pareja o regalo.",
+ pitch:"Elegant es el reloj automático de vestir de Longines: líneas finas, brazalete cómodo y un movimiento automático suizo. Discreto y siempre correcto.",
+ a:[["Fino y ligero","se desliza bajo la manga de la camisa."],["Automático","no necesita pila."],["Versiones con diamantes","índices de diamante para un regalo especial."],["Pareja","mismo diseño en tallas de hombre y mujer."]],
+ t:[["Movimiento","Automático (calibre L592 en muchas refs.)"],["Cristal","Zafiro"],["Hermeticidad","30 m"],["Tamaños","25,5 · 29 · 34,5 · 37 · 39 · 41 mm aprox."]],
+ o:[["“Lo quiero muy fino”","Si busca lo más plano, enséñele La Grande Classique (cuarzo ultrafino)."]],
+ x:["La Grande Classique","Master Collection"]},
+{id:"lgc",n:"La Grande Classique",c:"Elegante",tag:["Ultrafino","Cuarzo","Desde 1992"],
+ p:["L4.209","L4.709","L4.512","L4.755","L4.635","L4.135","L4.288","L4.286"],
+ who:"Quien busca el máximo refinamiento y un reloj casi invisible en la muñeca; regalos de ejecutivo, bodas.",
+ pitch:"La Grande Classique es la expresión más pura de la elegancia Longines: una caja extraplana y unas líneas mínimas que no han cambiado desde 1992.",
+ a:[["Extraplano","de los relojes más finos de la casa, comodísimo."],["Diseño atemporal","no pasa de moda: es un clásico de la marca desde hace más de 30 años."],["Brazalete integrado","en muchas versiones, de gran confort."],["Cuarzo","siempre en hora, sin preocupaciones."]],
+ t:[["Movimiento","Cuarzo (mayoría de refs.)"],["Cristal","Zafiro"],["Hermeticidad","30 m"],["Tamaños","24 · 29 · 33 · 36 · 38 mm aprox."]],
+ o:[["“¿Cuarzo en un Longines?”","Aquí el valor está en la finura: un automático no podría ser tan plano."]],
+ x:["Elegant","Présence"]},
+{id:"dolce",n:"DolceVita",c:"Elegante",tag:["Rectangular","Art déco","Mujer y hombre"],
+ p:["L5.255","L5.512","L5.757","L5.767","L5.200","L5.258","L5.502","L5.758","L5.302"],
+ who:"Cliente con estilo, que busca un reloj-joya o rectangular; muy fuerte en mujer, también tallas masculinas.",
+ pitch:"DolceVita se inspira en el art déco y la dolce vita italiana: un reloj rectangular que es casi una joya, con una gran variedad de correas para cambiar de look.",
+ a:[["Forma rectangular","inspiración en modelos Longines de los años 20-30."],["Joya","versiones con diamantes en bisel o índices."],["Personalizable","muchas correas de colores: buen argumento de venta adicional."],["Mini DolceVita","versión pequeña muy de moda, perfecta para muñeca fina."]],
+ t:[["Movimiento","Cuarzo (automático en tallas grandes)"],["Cristal","Zafiro"],["Hermeticidad","30 m"],["Tamaños","Mini, pequeño, mediano y grande (según ref.)"]],
+ o:[["“¿Se ve muy de mujer?”","Las tallas grandes automáticas son muy masculinas, al estilo de los relojes de vestir de los años 30."]],
+ x:["PrimaLuna","La Grande Classique"]},
+{id:"prima",n:"PrimaLuna",c:"Elegante",tag:["Mujer","Joya","Redondo"],
+ p:["L8.110","L8.111","L8.112","L8.113","L8.115","L8.122","L8.126","L8.109"],
+ who:"Mujer que busca un reloj femenino, redondo y luminoso; gran regalo (cumpleaños, aniversario).",
+ pitch:"PrimaLuna es el reloj femenino por excelencia de Longines: caja redonda con asas suaves, nácar y diamantes, pensado para lucir como una joya.",
+ a:[["Feminidad","diseño curvado y luminoso."],["Nácar y diamantes","muchas versiones con esfera de nácar o índices de diamante."],["Cuarzo y automático","según preferencia."],["Fases lunares","algunas versiones con luna, muy emotivas para regalo."]],
+ t:[["Movimiento","Cuarzo o automático (según ref.)"],["Cristal","Zafiro"],["Hermeticidad","30 m"],["Tamaños","26,5 · 30 · 34 mm aprox."]],
+ o:[["“Para regalo, ¿cuál?”","PrimaLuna con nácar es el acierto seguro; si es muy clásica, Master 29 mm."]],
+ x:["DolceVita","Master Collection 29 mm"]},
+{id:"presence",n:"Présence / Flagship",c:"Clásico",tag:["Entrada a la marca","Vestir","Clásico sencillo"],
+ p:["L4.921","L4.905","L4.805","L4.774","L4.874","L4.984","L4.799","L4.795","L4.817"],
+ who:"Primer Longines, cliente que quiere un clásico sencillo; muy buena entrada a la marca.",
+ pitch:"Présence y Flagship son la puerta de entrada a la relojería clásica de Longines: diseño sobrio y reconocible, con la calidad de la casa.",
+ a:[["Precio de entrada","acceso al lujo clásico suizo."],["Diseño limpio","esfera sencilla, fácil de leer."],["Flagship Heritage","reedición de 1957 con el medallón de la carabela en el fondo."],["Fiabilidad","movimientos probados."]],
+ t:[["Movimiento","Automático o cuarzo (según ref.)"],["Cristal","Zafiro"],["Hermeticidad","30 m"],["Tamaños","25,5 a 40 mm aprox."]],
+ o:[["“Busco algo más especial”","Suba a Master Collection: mismo espíritu con grano de cebada y fases lunares."]],
+ x:["Master Collection","Record"]},
+{id:"equestrian",n:"Equestrian Collection",c:"Elegante",tag:["Mujer","Hípica","Joya"],
+ p:["L6.1","L6.13","L6.14"],
+ who:"Mujer con gusto por el diseño y el mundo ecuestre; reloj-joya.",
+ pitch:"La colección Equestrian nace del vínculo de Longines con la hípica, de la que es cronometrador oficial en grandes competiciones. Las formas evocan el estribo y el arco.",
+ a:[["Vínculo con la hípica","Longines está muy unida a los deportes ecuestres desde el siglo XIX."],["Diseño joya","formas de herradura/arco, brazaletes rígidos."],["Diamantes","versiones engastadas."]],
+ t:[["Movimiento","Cuarzo"],["Cristal","Zafiro"],["Hermeticidad","30 m"]],
+ o:[["“Es muy original”","Es una joya con firma relojera: un regalo único."]],
+ x:["DolceVita","PrimaLuna"]}
+];
+const BRAND=[
+ "Fundada en 1832 en Saint-Imier (Suiza): casi dos siglos de relojería.",
+ "El logo del reloj de arena alado se registró en 1889 y se cita como una de las marcas comerciales más antiguas aún en uso sin cambios.",
+ "Lema: “Elegance is an attitude”. La elegancia como forma de estar, no solo de vestir.",
+ "Gran tradición de cronometraje deportivo: hípica, esquí alpino, gimnasia, tenis.",
+ "Pionera en aviación: relojes para Lindbergh (Hour Angle) y Amelia Earhart.",
+ "Pertenece al Swatch Group: servicio técnico y garantía internacionales."];
+const $=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let filter="Todas",cur=null;
+const norm=s=>s.toUpperCase().replace(/\s+/g,"");
+function refFrom(s){const m=norm(s).match(/L?(\d)\.?(\d{3})(?:\.?(\d))?(?:\.?(\d{2}))?(?:\.?(\d))?/);if(!m)return null;return{base:`L${m[1]}.${m[2]}`,full:`L${m[1]}.${m[2]}${m[3]?"."+m[3]:""}${m[4]?"."+m[4]:""}${m[5]?"."+m[5]:""}`}}
+function byRef(s){const map=store.get("map",{});const k=norm(s);if(map[k])return D.find(d=>d.id===map[k]);const r=refFrom(s);if(!r)return null;
+ return D.find(d=>d.p.some(p=>r.full.startsWith(p)||r.base===p))||D.find(d=>d.p.some(p=>p.length<=5&&r.base.startsWith(p)))}
+function search(q){const t=q.trim().toLowerCase();if(!t)return D;const r=byRef(q);if(r)return[r];
+ return D.filter(d=>(d.n+" "+d.tag.join(" ")+" "+d.c+" "+d.who).toLowerCase().includes(t))}
+function chips(){const cs=["Todas","Clásico","Elegante","Deportivo","Heritage","Argumentario"];
+ $("#chips").innerHTML=cs.map(c=>`<button class="chip" aria-pressed="${c===filter}" data-c="${c}">${c}</button>`).join("")}
+function list(){const q=$("#q").value;let r=search(q);if(filter!=="Todas"&&filter!=="Argumentario")r=r.filter(d=>d.c===filter);
+ $("#list").innerHTML=r.length?r.map(d=>`<li><button data-id="${d.id}" aria-current="${cur===d.id}"><span>${esc(d.n)}</span><small>${esc(d.c)}</small></button></li>`).join(""):`<li class="hint" style="padding:12px 0">Sin coincidencias. Prueba con el nombre de la colección.</li>`}
+function dial(){return `<svg class="dial" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--plane)" stroke="var(--line)" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="none" stroke="var(--line)"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${50+33*Math.sin(a)}" y1="${50-33*Math.cos(a)}" x2="${50+38*Math.sin(a)}" y2="${50-38*Math.cos(a)}" stroke="var(--ink)" stroke-width="${i%3?1.5:3}"/>`}).join("")}<line x1="50" y1="50" x2="50" y2="24" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" transform="rotate(305 50 50)"/><line x1="50" y1="50" x2="50" y2="17" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" transform="rotate(60 50 50)"/><circle cx="50" cy="50" r="3" fill="var(--acc)"/></svg>`}
+function show(id,ref){const d=D.find(x=>x.id===id);if(!d)return home();cur=id;list();
+ $("#view").innerHTML=`<article class="card"><div class="top">${dial()}<div><h2>${esc(d.n)}</h2><p class="meta">${esc(d.c)}${ref?" · Ref. escaneada "+esc(ref):""}</p><div class="tags">${d.tag.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div></div>
+ <h3>Dilo así (15 segundos)</h3><p class="pitch">“${esc(d.pitch)}”</p>
+ <h3>Para quién</h3><p>${esc(d.who)}</p>
+ <h3>Argumentos clave</h3><ol class="args">${d.a.map(a=>`<li><b>${esc(a[0])}:</b> ${esc(a[1])}</li>`).join("")}</ol>
+ <h3>Datos técnicos</h3><table>${d.t.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>
+ <h3>Si el cliente dice…</h3><div class="obj">${d.o.map(o=>`<div><b>${esc(o[0])}</b><p>${esc(o[1])}</p></div>`).join("")}</div>
+ <h3>Alternativas para enseñar</h3><p>${d.x.map(esc).join(" · ")}</p>
+ <p class="flag">Los datos técnicos son de la colección en general. Confirma diámetro, calibre y precio exactos de esta referencia en la etiqueta o en <a href="https://www.longines.com/es" target="_blank" rel="noopener">longines.com</a>.</p>
+ <div class="actions"><a class="ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="https://www.longines.com/es/search?q=${encodeURIComponent(ref||d.n)}" target="_blank" rel="noopener">Ver en longines.com</a></div></article>`;
+ try{if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}catch(e){}
+ if(innerWidth<900)$("#view").scrollIntoView({behavior:"smooth"})}
+function brand(){cur=null;list();$("#view").innerHTML=`<article class="card"><h2>Argumentario Longines</h2><p class="meta">Lo que vale para cualquier reloj de la casa</p><ol class="args" style="margin-top:18px">${BRAND.map(b=>`<li>${esc(b)}</li>`).join("")}</ol>
+ <h3>Cómo leer una referencia</h3><p>En <b>L2.793.4.92.6</b>, la parte <b>L2.793</b> identifica el modelo de caja y movimiento (con eso la app encuentra la ficha). Los dígitos siguientes cambian según material, esfera y correa o brazalete.</p></article>`}
+function home(){cur=null;list();$("#view").innerHTML=`<article class="card"><div class="top">${dial()}<div><h2>Escanea o elige una colección</h2><p class="meta">${D.length} fichas de venta, todas las colecciones principales</p></div></div><h3>Argumentos de marca para abrir conversación</h3><ol class="args">${BRAND.slice(0,3).map(b=>`<li>${esc(b)}</li>`).join("")}</ol></article>`}
+function say(h){const m=$("#msg");m.hidden=!h;m.innerHTML=h||""}
+function hist(){const h=store.get("hist",[]);$("#hist").innerHTML=h.length?h.map(x=>`<li>${esc(x.when)} · ${esc(x.ref||"sin ref.")} · serie ${esc(x.serial||"—")} · ${esc(x.n||"")}</li>`).join(""):"<li>Aún no hay escaneos guardados.</li>"}
+function log(){const ref=$("#q").value.trim(),serial=$("#serial").value.trim();if(!ref&&!serial)return say("Escribe la referencia o el nº de serie para guardarlo.");
+ const d=byRef(ref);const h=store.get("hist",[]);h.unshift({when:new Date().toLocaleString("es-ES",{dateStyle:"short",timeStyle:"short"}),ref,serial,n:d?d.n:""});store.set("hist",h.slice(0,50));hist();say("<b>Guardado</b> en el historial de este dispositivo.")}
+function found(code){const d=byRef(code);$("#q").value=code;
+ if(d){say(`Código leído: <b>${esc(code)}</b>`);show(d.id,code)}
+ else{const ser=/^\d{7,9}$/.test(code);say(`Código leído: <b>${esc(code)}</b>. ${ser?"Parece un nº de serie: lo he puesto en su campo. ":"No contiene una referencia reconocible. "}Elige su colección abajo y la app recordará este código la próxima vez.`);
+  if(ser){$("#serial").value=code;$("#q").value=""}else pending=norm(code);list()}}
+let pending=null;
+async function decode(file){const url=URL.createObjectURL(file);const img=$("#preview");img.src=url;img.style.display="block";say("Leyendo código…");
+ try{if("BarcodeDetector" in window){const bd=new BarcodeDetector();const bmp=await createImageBitmap(file);const r=await bd.detect(bmp);if(r.length){r.forEach(c=>found(c.rawValue));return}}}catch(e){}
+ try{if(window.ZXing){const hints=new Map();hints.set(ZXing.DecodeHintType.TRY_HARDER,true);const rd=new ZXing.BrowserMultiFormatReader(hints);const res=await rd.decodeFromImageUrl(url);return found(res.getText())}}catch(e){}
+ say("No he podido leer un código en la foto. Acércate más, con buena luz, o escribe la referencia que ves en la etiqueta.")}
+let stream=null,ctrl=null,timer=null;
+function stopCam(){clearInterval(timer);timer=null;try{ctrl&&ctrl.stop()}catch(e){}ctrl=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("#camwrap").hidden=true}
+function hit(code){stopCam();try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}found(code)}
+async function live(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){return say("Este navegador no deja usar la cámara en directo aquí. Usa <b>Hacer una foto de la etiqueta</b>.")}
+ const v=$("#vid");say("Apunta al código de barras de la etiqueta…");$("#camwrap").hidden=false;
+ try{
+  if("BarcodeDetector" in window){
+   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280}},audio:false});
+   v.srcObject=stream;await v.play();const bd=new BarcodeDetector();
+   timer=setInterval(async()=>{try{const r=await bd.detect(v);if(r.length)hit(r[0].rawValue)}catch(e){}},250);
+  }else if(window.ZXing){
+   const hints=new Map();hints.set(ZXing.DecodeHintType.TRY_HARDER,true);const rd=new ZXing.BrowserMultiFormatReader(hints,250);
+   ctrl={stop:()=>rd.reset()};
+   await rd.decodeFromConstraints({video:{facingMode:{ideal:"environment"}},audio:false},v,(res)=>{if(res)hit(res.getText())});
+  }else throw new Error("nolib");
+ }catch(e){stopCam();say("No he podido abrir la cámara en directo"+(e&&e.name==="NotAllowedError"?" (permiso denegado o bloqueado por la página)":"")+". Usa <b>Hacer una foto de la etiqueta</b>: también lee el código.")}}
+$("#live").addEventListener("click",live);
+$("#stop").addEventListener("click",()=>{stopCam();say("")});
+$("#cam").addEventListener("change",e=>{const f=e.target.files[0];if(f)decode(f);e.target.value=""});
+$("#q").addEventListener("input",()=>{list();const d=byRef($("#q").value);if(d&&refFrom($("#q").value))show(d.id,$("#q").value.trim())});
+$("#q").addEventListener("keydown",e=>{if(e.key==="Enter"){const r=search($("#q").value);if(r[0])show(r[0].id,refFrom($("#q").value)?$("#q").value.trim():"")}});
+$("#save").addEventListener("click",log);
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;filter=b.dataset.c;chips();filter==="Argumentario"?brand():list()});
+$("#list").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;if(pending){const m=store.get("map",{});m[pending]=b.dataset.id;store.set("map",m);say(`Código <b>${esc(pending)}</b> asociado a ${esc(D.find(d=>d.id===b.dataset.id).n)}.`);pending=null}show(b.dataset.id)});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(D.some(d=>d.id===h))show(h)});
+chips();hist();const h0=location.hash.slice(1);D.some(d=>d.id===h0)?show(h0):home();
+}
+</script>
+</body>
+</html>
