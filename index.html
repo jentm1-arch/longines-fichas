@@ -68,6 +68,8 @@ td:first-child{color:var(--soft);width:42%;padding-right:12px}
 .hist ul{padding:0;margin:8px 0 0}
 a{color:var(--acc)}
 .dial{width:96px;height:96px;flex:none}
+.hero{width:clamp(120px,28vw,190px);aspect-ratio:1;object-fit:contain;flex:none;background:var(--plane);border-radius:14px;padding:6px}
+.hero.err{display:none}
 .top{display:flex;gap:16px;align-items:center}
 @media(prefers-reduced-motion:no-preference){.card{animation:in .25s ease-out}@keyframes in{from{opacity:0;transform:translateY(6px)}}}
 </style>
@@ -109,8 +111,8 @@ a{color:var(--acc)}
 <script>
 {
 const D=[
-{id:"master",n:"Master Collection",c:"Clásico",tag:["Automático","Fases lunares","Icono de la casa"],
- p:["L2.793","L2.893","L2.909","L2.919","L2.759","L2.773","L2.673","L2.628","L2.518","L2.357","L2.257","L2.128"],
+{id:"master",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-longines-master-collection-l2-949-4-99-6-9a4338-hero.png",url:"https://www.longines.com/es/watches/master/master-collection",n:"Master Collection",c:"Clásico",tag:["Automático","Fases lunares","Icono de la casa"],
+ p:["L2.949","L2.950","L2.450","L2.449","L2.793","L2.843","L2.357","L2.893","L2.257","L2.128","L2.920","L2.910","L2.962","L2.773","L2.673","L2.629","L2.859","L2.759","L2.409","L2.919","L2.909","L2.844","L2.960","L2.628","L2.518"],
  who:"Cliente que busca su primer reloj suizo bueno o un clásico para toda la vida: profesionales, regalos de graduación, aniversarios, bodas.",
  pitch:"Es el gran clásico de Longines: la esfera con grabado de grano de cebada, las agujas azuladas y un movimiento automático suizo. Se lleva igual con traje que con vaqueros.",
  a:[["Diseño de relojería tradicional","esfera tipo barleycorn (grano de cebada), números o índices aplicados y agujas azuladas, detalles que suelen verse en relojes mucho más caros."],
@@ -120,8 +122,8 @@ const D=[
  t:[["Movimiento","Automático (calibres L888/L899 en versiones recientes)"],["Reserva de marcha","≈ 72 h en calibres recientes"],["Cristal","Zafiro antirreflejos"],["Hermeticidad","30 m"],["Tamaños","25,5 · 29 · 34 · 36 · 38,5 · 40 · 42 mm (según ref.)"]],
  o:[["“Es caro”","Piense en coste por año: es un automático suizo pensado para durar décadas y pasar a la siguiente generación."],["“¿Por qué no un Tissot?”","Comparten grupo, pero aquí tiene acabados de esfera, agujas azuladas y una herencia de lujo clásico que se notan al tenerlo en la mano."],["“No sé si automático”","Con 72 h de reserva no tiene que darle cuerda a diario; y si lo prefiere, hay Master con fases lunares muy fáciles de leer."]],
  x:["La Grande Classique (si quiere más fino)","Record (si valora la certificación de cronómetro)"]},
-{id:"spirit",n:"Spirit",c:"Deportivo",tag:["Cronómetro COSC","Aviación","Zulu Time GMT"],
- p:["L3.810","L3.811","L3.410","L3.820","L3.821","L3.812","L3.802","L3.803"],
+{id:"spirit",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-longines-spirit-l3-410-4-93-6-d2146a-hero.png",url:"https://www.longines.com/es/watches/spirit/spirit",n:"Spirit",c:"Deportivo",tag:["Cronómetro COSC","Aviación","Zulu Time GMT"],
+ p:["L3.410","L3.811","L3.810","L3.812","L3.803","L3.802","L3.821","L3.820","L3.809","L3.721"],
  who:"Viajero, amante de la aviación o del estilo militar/piloto. Gente que quiere un deportivo con historia, no solo un buzo.",
  pitch:"Spirit rinde homenaje a los pioneros de la aviación que confiaron en Longines. Todos son cronómetros certificados y llevan espiral de silicio: precisión y resistencia magnética para el día a día.",
  a:[["Cronómetro certificado","cada Spirit pasa la certificación COSC: precisión controlada oficialmente, un argumento muy fuerte en esta franja."],
@@ -131,8 +133,8 @@ const D=[
  t:[["Movimiento","Automático, cronómetro COSC, espiral de silicio"],["Reserva de marcha","≈ 72 h (según calibre)"],["Cristal","Zafiro antirreflejos"],["Hermeticidad","100 m"],["Tamaños","37 · 39 · 40 · 42 mm (según ref.); versiones en titanio"]],
  o:[["“Prefiero un buzo”","El Spirit tiene 100 m: vale para nadar. Lo que gana es precisión certificada y un estilo menos visto."],["“¿Qué es el Zulu Time?”","Zulu es la hora universal de los pilotos: con un vistazo ve la hora de casa y la de destino."]],
  x:["HydroConquest GMT","Heritage Avigation BigEye"]},
-{id:"hydro",n:"HydroConquest",c:"Deportivo",tag:["Buceo 300 m","Bisel cerámico","Uso diario"],
- p:["L3.780","L3.781","L3.782","L3.783","L3.883","L3.790","L3.890","L3.370"],
+{id:"hydro",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-hydroconquest-l3-369-4-87-6-7ca2b8-hero.png",url:"https://www.longines.com/es/watches/conquest/hydroconquest",n:"HydroConquest",c:"Deportivo",tag:["Buceo 300 m","Bisel cerámico","Uso diario"],
+ p:["L3.369","L3.769","L3.788","L3.781","L3.780","L3.782","L3.841","L3.742","L3.779","L3.784","L3.790","L3.890","L3.783","L3.883","L3.370"],
  who:"Cliente activo, primer reloj deportivo de calidad, regalo para alguien que nada, navega o viaja. Muy buena opción si duda entre marcas deportivas.",
  pitch:"Es el buceador de Longines: 300 metros, bisel de cerámica que no se raya y un automático con unas 72 horas de reserva. Un reloj para todo, del mar a la oficina.",
  a:[["Hecho para el agua","300 m de hermeticidad, corona roscada y bisel giratorio unidireccional de seguridad."],
@@ -142,8 +144,8 @@ const D=[
  t:[["Movimiento","Automático (L888 en versiones recientes); cronógrafo y GMT disponibles"],["Reserva de marcha","≈ 72 h"],["Cristal","Zafiro antirreflejos"],["Hermeticidad","300 m"],["Bisel","Cerámica, unidireccional"],["Tamaños","32 · 39 · 41 · 43 mm (según ref.)"]],
  o:[["“Lo veo parecido a otros buzos”","Pruébelo: el bisel cerámico, el peso y el brazalete se sienten de otra categoría al mismo precio."],["“No buceo”","Por eso es ideal: si aguanta 300 m, aguanta piscina, ducha y vida diaria sin preocupaciones."]],
  x:["Legend Diver (si busca vintage)","Spirit (si busca precisión certificada)"]},
-{id:"conquest",n:"Conquest",c:"Deportivo",tag:["Deportivo elegante","Espiral de silicio","100 m"],
- p:["L3.720","L3.830","L3.430","L3.520","L3.320","L3.835","L3.776","L3.777","L3.778"],
+{id:"conquest",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-conquest-l3-860-4-92-6-899f25-hero.png",url:"https://www.longines.com/es/watches/conquest/conquest",n:"Conquest",c:"Deportivo",tag:["Deportivo elegante","Espiral de silicio","100 m"],
+ p:["L3.860","L3.750","L3.460","L3.350","L3.430","L3.320","L3.830","L3.720","L3.760","L3.837","L3.835","L2.386","L2.286","L3.520"],
  who:"Quien quiere un solo reloj que valga para todo: deportivo pero discreto, con brazalete integrado y aire moderno.",
  pitch:"El Conquest es el deportivo-chic de Longines: esfera muy cuidada, 100 metros y movimiento automático con espiral de silicio. Uno de esos relojes que se lleva a diario sin pensar.",
  a:[["Versátil","pasa del gimnasio a una cena; brazalete de acero cómodo con ajuste fácil."],
@@ -164,8 +166,8 @@ const D=[
  t:[["Movimiento","Cuarzo V.H.P. con calendario perpetuo"],["Precisión","≈ ±5 s/año"],["Cristal","Zafiro antirreflejos"],["Hermeticidad","50 m (según ref.)"],["Tamaños","34 · 41 · 43 mm aprox."]],
  o:[["“Cuarzo es de gama baja”","Este no: es un cuarzo de alta precisión con funciones que solo tiene la relojería de alto nivel."]],
  x:["Conquest automático"]},
-{id:"ultra",n:"Ultra-Chron",c:"Deportivo",tag:["Alta frecuencia","Cronómetro","Buceo 300 m"],
- p:["L2.836","L2.837"],
+{id:"ultra",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-ultra-chron-classic-l2-937-4-72-6-cc82ad-hero.png",url:"https://www.longines.com/es/watches/heritage/ultra-chron",n:"Ultra-Chron",c:"Deportivo",tag:["Alta frecuencia","Cronómetro","Buceo 300 m"],
+ p:["L2.937","L2.537","L2.839","L2.836","L2.837"],
  who:"Coleccionista o cliente que ya tiene relojes y busca algo técnico y con historia: valora la precisión y lo vintage.",
  pitch:"El Ultra-Chron recupera el reloj de alta frecuencia de Longines de los años 60: su movimiento late a 36.000 alternancias por hora, y eso se traduce en una precisión certificada superior.",
  a:[["Alta frecuencia","5 Hz (36.000 a/h): el segundero barre más suave y la marcha es más estable."],
@@ -175,8 +177,8 @@ const D=[
  t:[["Movimiento","Automático alta frecuencia 5 Hz, cronómetro"],["Cristal","Zafiro"],["Hermeticidad","300 m"],["Tamaño","≈ 43 mm (según ref.)"]],
  o:[["“¿Por qué pagar más que un HydroConquest?”","Por el movimiento: alta frecuencia certificada es otra categoría técnica y una pieza con más historia."]],
  x:["Legend Diver","Spirit"]},
-{id:"legend",n:"Legend Diver",c:"Heritage",tag:["Vintage","Bisel interior","Coleccionista"],
- p:["L3.774","L3.764","L3.374"],
+{id:"legend",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-longines-legend-diver-l3-764-4-06-9-75c789-hero.png",url:"https://www.longines.com/es/watches/heritage/legend-diver",n:"Legend Diver",c:"Heritage",tag:["Vintage","Bisel interior","Coleccionista"],
+ p:["L3.764","L3.795","L3.774","L3.374"],
  who:"Amante del estilo vintage de los 60, cliente creativo, quien quiere un buceador diferente.",
  pitch:"El Legend Diver reproduce un buceador de Longines de los años 60 con bisel giratorio interior que se maneja con la segunda corona. Un diseño con muchísima personalidad.",
  a:[["Diseño icónico","doble corona y bisel interior: se reconoce a distancia."],
@@ -186,8 +188,8 @@ const D=[
  t:[["Movimiento","Automático"],["Cristal","Zafiro"],["Hermeticidad","300 m"],["Tamaños","36 · 39 · 42 mm aprox."]],
  o:[["“¿Para qué dos coronas?”","Una es para la hora y otra para girar el bisel interior: más protegido de golpes que uno exterior."]],
  x:["HydroConquest","Ultra-Chron"]},
-{id:"heritage",n:"Heritage (Avigation, Pilot, Classic)",c:"Heritage",tag:["Reediciones","Aviación","Historia"],
- p:["L2.816","L2.838","L2.330","L2.828","L2.795","L2.835","L2.812","L2.802"],
+{id:"heritage",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-longines-heritage-military-l2-819-4-93-2-fbc2dd-hero.png",url:"https://www.longines.com/es/watches/heritage/heritage-avigation",n:"Heritage (Avigation, Pilot, Classic)",c:"Heritage",tag:["Reediciones","Aviación","Historia"],
+ p:["L2.838","L1.648","L1.650","L1.649","L4.815","L4.795","L2.819","L2.816","L2.751","L2.678","L2.713","L2.828","L2.830","L2.330","L2.835","L2.812","L2.802"],
  who:"Cliente que se emociona con las historias: aviación, años 30-50, piezas con alma. También coleccionistas.",
  pitch:"La línea Heritage reedita relojes del archivo de Longines, la marca con uno de los archivos más completos de la relojería. Cada pieza tiene detrás una historia real.",
  a:[["Historia documentada","Longines conserva registros de producción desde el siglo XIX: puede contarle de qué modelo histórico viene."],
@@ -197,8 +199,8 @@ const D=[
  t:[["Movimiento","Automático (cronógrafo en muchas referencias)"],["Cristal","Zafiro (abombado en varias)"],["Tamaños","38,5 a 43 mm aprox. (según ref.)"]],
  o:[["“Es muy vintage”","Precisamente: el diseño es histórico pero dentro es un reloj actual, con garantía y fiabilidad de hoy."]],
  x:["Spirit","Master Collection"]},
-{id:"record",n:"Record",c:"Clásico",tag:["Cronómetro COSC","Espiral de silicio","Vestir"],
- p:["L2.820","L2.821","L2.320","L2.321","L2.120"],
+{id:"record",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-record-l2-821-5-72-7-7ae5e3-hero.png",url:"https://www.longines.com/es/watches/elegance/record",n:"Record",c:"Clásico",tag:["Cronómetro COSC","Espiral de silicio","Vestir"],
+ p:["L2.821","L2.820","L2.321","L2.320","L2.120"],
  who:"Cliente exigente con lo técnico pero de gusto clásico; reloj de vestir para hombre y mujer.",
  pitch:"Record fue la primera colección de Longines en que todos los relojes son cronómetros certificados con espiral de silicio: un clásico elegante con precisión garantizada.",
  a:[["Cronómetro certificado","certificación COSC en toda la colección."],
@@ -208,46 +210,54 @@ const D=[
  t:[["Movimiento","Automático, cronómetro COSC, espiral de silicio"],["Cristal","Zafiro antirreflejos"],["Hermeticidad","30 m"],["Tamaños","26 · 30 · 38,5 · 40 mm aprox."]],
  o:[["“¿Diferencia con Master?”","Master tiene más complicaciones y detalles; Record es más puro y cada pieza tiene precisión certificada."]],
  x:["Master Collection","Elegant"]},
-{id:"elegant",n:"Elegant Collection",c:"Elegante",tag:["Automático","Vestir","Pareja"],
- p:["L4.910","L4.810","L4.310","L4.309","L4.787"],
+{id:"elegant",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-longines-elegant-collection-l4-310-4-79-6-cb6f80-hero.png",url:"https://www.longines.com/es/watches/elegance/elegant",n:"Elegant Collection",c:"Elegante",tag:["Automático","Vestir","Pareja"],
+ p:["L4.310","L4.309","L4.910","L4.330","L4.812","L4.911","L4.787","L4.378","L4.810"],
  who:"Cliente que quiere un automático elegante y discreto, muy buena opción para relojes de pareja o regalo.",
  pitch:"Elegant es el reloj automático de vestir de Longines: líneas finas, brazalete cómodo y un movimiento automático suizo. Discreto y siempre correcto.",
  a:[["Fino y ligero","se desliza bajo la manga de la camisa."],["Automático","no necesita pila."],["Versiones con diamantes","índices de diamante para un regalo especial."],["Pareja","mismo diseño en tallas de hombre y mujer."]],
  t:[["Movimiento","Automático (calibre L592 en muchas refs.)"],["Cristal","Zafiro"],["Hermeticidad","30 m"],["Tamaños","25,5 · 29 · 34,5 · 37 · 39 · 41 mm aprox."]],
  o:[["“Lo quiero muy fino”","Si busca lo más plano, enséñele La Grande Classique (cuarzo ultrafino)."]],
  x:["La Grande Classique","Master Collection"]},
-{id:"lgc",n:"La Grande Classique",c:"Elegante",tag:["Ultrafino","Cuarzo","Desde 1992"],
- p:["L4.209","L4.709","L4.512","L4.755","L4.635","L4.135","L4.288","L4.286"],
+{id:"lgc",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-la-grande-classique-de-longines-l4-866-1-97-7-33cfff-hero.png",url:"https://www.longines.com/es/watches/elegance/la-grande-classique",n:"La Grande Classique",c:"Elegante",tag:["Ultrafino","Cuarzo","Desde 1992"],
+ p:["L4.866","L4.512","L4.209","L4.908","L4.755","L4.523","L4.341","L4.709","L4.635","L4.135","L4.288","L4.286"],
  who:"Quien busca el máximo refinamiento y un reloj casi invisible en la muñeca; regalos de ejecutivo, bodas.",
  pitch:"La Grande Classique es la expresión más pura de la elegancia Longines: una caja extraplana y unas líneas mínimas que no han cambiado desde 1992.",
  a:[["Extraplano","de los relojes más finos de la casa, comodísimo."],["Diseño atemporal","no pasa de moda: es un clásico de la marca desde hace más de 30 años."],["Brazalete integrado","en muchas versiones, de gran confort."],["Cuarzo","siempre en hora, sin preocupaciones."]],
  t:[["Movimiento","Cuarzo (mayoría de refs.)"],["Cristal","Zafiro"],["Hermeticidad","30 m"],["Tamaños","24 · 29 · 33 · 36 · 38 mm aprox."]],
  o:[["“¿Cuarzo en un Longines?”","Aquí el valor está en la finura: un automático no podría ser tan plano."]],
  x:["Elegant","Présence"]},
-{id:"dolce",n:"DolceVita",c:"Elegante",tag:["Rectangular","Art déco","Mujer y hombre"],
- p:["L5.255","L5.512","L5.757","L5.767","L5.200","L5.258","L5.502","L5.758","L5.302"],
+{id:"dolce",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-longines-dolcevita-l5-512-4-70-6-6b9fa6-hero.png",url:"https://www.longines.com/es/watches/elegance/dolcevita",n:"DolceVita",c:"Elegante",tag:["Rectangular","Art déco","Mujer y hombre"],
+ p:["L5.200","L5.512","L5.255","L5.767","L5.757","L5.258","L5.502","L5.758","L5.302"],
  who:"Cliente con estilo, que busca un reloj-joya o rectangular; muy fuerte en mujer, también tallas masculinas.",
  pitch:"DolceVita se inspira en el art déco y la dolce vita italiana: un reloj rectangular que es casi una joya, con una gran variedad de correas para cambiar de look.",
  a:[["Forma rectangular","inspiración en modelos Longines de los años 20-30."],["Joya","versiones con diamantes en bisel o índices."],["Personalizable","muchas correas de colores: buen argumento de venta adicional."],["Mini DolceVita","versión pequeña muy de moda, perfecta para muñeca fina."]],
  t:[["Movimiento","Cuarzo (automático en tallas grandes)"],["Cristal","Zafiro"],["Hermeticidad","30 m"],["Tamaños","Mini, pequeño, mediano y grande (según ref.)"]],
  o:[["“¿Se ve muy de mujer?”","Las tallas grandes automáticas son muy masculinas, al estilo de los relojes de vestir de los años 30."]],
  x:["PrimaLuna","La Grande Classique"]},
-{id:"prima",n:"PrimaLuna",c:"Elegante",tag:["Mujer","Joya","Redondo"],
- p:["L8.110","L8.111","L8.112","L8.113","L8.115","L8.122","L8.126","L8.109"],
+{id:"prima",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-longines-primaluna-l8-123-4-67-6-b2c221-hero.png",url:"https://www.longines.com/es/watches/elegance/primaluna",n:"PrimaLuna",c:"Elegante",tag:["Mujer","Joya","Redondo"],
+ p:["L8.123","L8.142","L8.115","L8.126","L8.124","L8.120","L8.122","L8.113","L8.116","L8.111","L8.110","L8.112","L8.109"],
  who:"Mujer que busca un reloj femenino, redondo y luminoso; gran regalo (cumpleaños, aniversario).",
  pitch:"PrimaLuna es el reloj femenino por excelencia de Longines: caja redonda con asas suaves, nácar y diamantes, pensado para lucir como una joya.",
  a:[["Feminidad","diseño curvado y luminoso."],["Nácar y diamantes","muchas versiones con esfera de nácar o índices de diamante."],["Cuarzo y automático","según preferencia."],["Fases lunares","algunas versiones con luna, muy emotivas para regalo."]],
  t:[["Movimiento","Cuarzo o automático (según ref.)"],["Cristal","Zafiro"],["Hermeticidad","30 m"],["Tamaños","26,5 · 30 · 34 mm aprox."]],
  o:[["“Para regalo, ¿cuál?”","PrimaLuna con nácar es el acierto seguro; si es muy clásica, Master 29 mm."]],
  x:["DolceVita","Master Collection 29 mm"]},
-{id:"presence",n:"Présence / Flagship",c:"Clásico",tag:["Entrada a la marca","Vestir","Clásico sencillo"],
- p:["L4.921","L4.905","L4.805","L4.774","L4.874","L4.984","L4.799","L4.795","L4.817"],
+{id:"presence",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-flagship-classic-l4-984-3-77-7-9c185c-hero.png",url:"https://www.longines.com/es/watches/elegance/flagship",n:"Présence / Flagship",c:"Clásico",tag:["Entrada a la marca","Vestir","Clásico sencillo"],
+ p:["L4.984","L4.374","L4.274","L4.974","L4.921","L4.905","L4.805","L4.774","L4.874","L4.799","L4.817"],
  who:"Primer Longines, cliente que quiere un clásico sencillo; muy buena entrada a la marca.",
  pitch:"Présence y Flagship son la puerta de entrada a la relojería clásica de Longines: diseño sobrio y reconocible, con la calidad de la casa.",
  a:[["Precio de entrada","acceso al lujo clásico suizo."],["Diseño limpio","esfera sencilla, fácil de leer."],["Flagship Heritage","reedición de 1957 con el medallón de la carabela en el fondo."],["Fiabilidad","movimientos probados."]],
  t:[["Movimiento","Automático o cuarzo (según ref.)"],["Cristal","Zafiro"],["Hermeticidad","30 m"],["Tamaños","25,5 a 40 mm aprox."]],
  o:[["“Busco algo más especial”","Suba a Master Collection: mismo espíritu con grano de cebada y fases lunares."]],
  x:["Master Collection","Record"]},
+{id:"evidenza",img:"https://api.ecom.longines.com/media/catalog/product/w/a/watch-collection-longines-evidenza-l2-142-8-73-2-6448e1-hero.png",url:"https://www.longines.com/es/watches/elegance/evidenza",n:"Evidenza",c:"Elegante",tag:["Caja tonneau","Art déco","Con carácter"],
+ p:["L2.142","L2.642","L2.175","L2.155"],
+ who:"Cliente que quiere un reloj de vestir diferente, con forma, sin ir al rectangular clásico. Hombre o mujer con gusto por el diseño de época.",
+ pitch:"Evidenza tiene una caja en forma de tonel, curvada, inspirada en los relojes Longines de los años 20 y 30. Es elegancia con personalidad: se nota que no es un reloj redondo más.",
+ a:[["Forma tonneau","caja curvada que abraza la muñeca y se distingue al instante."],["Inspiración art déco","números de estilo vintage y aire de época."],["Versiones con cronógrafo","algunas referencias llevan cronógrafo, poco habitual en relojes con forma."],["Unisex","tallas para hombre y mujer."]],
+ t:[["Movimiento","Automático o cuarzo según ref. (confírmalo en la etiqueta)"],["Cristal","Zafiro"],["Tamaños","Según ref."]],
+ o:[["“¿Redondo o con forma?”","Si ya tiene uno redondo, Evidenza le da algo realmente distinto para ocasiones especiales."]],
+ x:["DolceVita","La Grande Classique"]},
 {id:"equestrian",n:"Equestrian Collection",c:"Elegante",tag:["Mujer","Hípica","Joya"],
  p:["L6.1","L6.13","L6.14"],
  who:"Mujer con gusto por el diseño y el mundo ecuestre; reloj-joya.",
@@ -278,16 +288,18 @@ function chips(){const cs=["Todas","Clásico","Elegante","Deportivo","Heritage",
 function list(){const q=$("#q").value;let r=search(q);if(filter!=="Todas"&&filter!=="Argumentario")r=r.filter(d=>d.c===filter);
  $("#list").innerHTML=r.length?r.map(d=>`<li><button data-id="${d.id}" aria-current="${cur===d.id}"><span>${esc(d.n)}</span><small>${esc(d.c)}</small></button></li>`).join(""):`<li class="hint" style="padding:12px 0">Sin coincidencias. Prueba con el nombre de la colección.</li>`}
 function dial(){return `<svg class="dial" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="var(--plane)" stroke="var(--line)" stroke-width="2"/><circle cx="50" cy="50" r="38" fill="none" stroke="var(--line)"/>${Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${50+33*Math.sin(a)}" y1="${50-33*Math.cos(a)}" x2="${50+38*Math.sin(a)}" y2="${50-38*Math.cos(a)}" stroke="var(--ink)" stroke-width="${i%3?1.5:3}"/>`}).join("")}<line x1="50" y1="50" x2="50" y2="24" stroke="var(--acc)" stroke-width="3" stroke-linecap="round" transform="rotate(305 50 50)"/><line x1="50" y1="50" x2="50" y2="17" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" transform="rotate(60 50 50)"/><circle cx="50" cy="50" r="3" fill="var(--acc)"/></svg>`}
+function pic(d){return d.img?`<img class="hero" src="${d.img}" alt="${esc(d.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">`:dial()}
 function show(id,ref){const d=D.find(x=>x.id===id);if(!d)return home();cur=id;list();
- $("#view").innerHTML=`<article class="card"><div class="top">${dial()}<div><h2>${esc(d.n)}</h2><p class="meta">${esc(d.c)}${ref?" · Ref. escaneada "+esc(ref):""}</p><div class="tags">${d.tag.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div></div>
+ $("#view").innerHTML=`<article class="card"><div class="top">${pic(d)}<div><h2>${esc(d.n)}</h2><p class="meta">${esc(d.c)}${ref?" · Ref. escaneada "+esc(ref):""}</p><div class="tags">${d.tag.map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div></div></div>
  <h3>Dilo así (15 segundos)</h3><p class="pitch">“${esc(d.pitch)}”</p>
  <h3>Para quién</h3><p>${esc(d.who)}</p>
  <h3>Argumentos clave</h3><ol class="args">${d.a.map(a=>`<li><b>${esc(a[0])}:</b> ${esc(a[1])}</li>`).join("")}</ol>
  <h3>Datos técnicos</h3><table>${d.t.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join("")}</table>
  <h3>Si el cliente dice…</h3><div class="obj">${d.o.map(o=>`<div><b>${esc(o[0])}</b><p>${esc(o[1])}</p></div>`).join("")}</div>
  <h3>Alternativas para enseñar</h3><p>${d.x.map(esc).join(" · ")}</p>
- <p class="flag">Los datos técnicos son de la colección en general. Confirma diámetro, calibre y precio exactos de esta referencia en la etiqueta o en <a href="https://www.longines.com/es" target="_blank" rel="noopener">longines.com</a>.</p>
- <div class="actions"><a class="ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="https://www.longines.com/es/search?q=${encodeURIComponent(ref||d.n)}" target="_blank" rel="noopener">Ver en longines.com</a></div></article>`;
+ <p class="hint">Imagen de un modelo de la colección (longines.com).</p>
+ <p class="flag">Los datos técnicos son de la colección en general. Confirma diámetro, calibre y precio exactos de esta referencia en la etiqueta o en <a href="${d.url||"https://www.longines.com/es/watches"}" target="_blank" rel="noopener">longines.com</a>.</p>
+ <div class="actions"><a class="ghost" style="display:inline-flex;align-items:center;text-decoration:none" href="${d.url||"https://www.longines.com/es/watches"}" target="_blank" rel="noopener">Ver la colección en longines.com</a></div></article>`;
  try{if(location.hash!=="#"+id)history.replaceState(null,"","#"+id)}catch(e){}
  if(innerWidth<900)$("#view").scrollIntoView({behavior:"smooth"})}
 function brand(){cur=null;list();$("#view").innerHTML=`<article class="card"><h2>Argumentario Longines</h2><p class="meta">Lo que vale para cualquier reloj de la casa</p><ol class="args" style="margin-top:18px">${BRAND.map(b=>`<li>${esc(b)}</li>`).join("")}</ol>
