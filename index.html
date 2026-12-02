@@ -103,7 +103,7 @@ a{color:var(--acc)}
     <div class="chips" id="chips"></div>
     <ul class="list" id="list"></ul>
     <details class="hist" id="histbox"><summary>Historial de escaneos</summary><ul id="hist"></ul></details>
-  </aside>
+  <p class="hint">Versión 3</p></aside>
   <main id="view"></main>
 </div>
 
@@ -316,25 +316,25 @@ function found(code){const d=byRef(code);$("#q").value=code;
 let pending=null;
 async function decode(file){const url=URL.createObjectURL(file);const img=$("#preview");img.src=url;img.style.display="block";say("Leyendo código…");
  try{if("BarcodeDetector" in window){const bd=new BarcodeDetector();const bmp=await createImageBitmap(file);const r=await bd.detect(bmp);if(r.length){r.forEach(c=>found(c.rawValue));return}}}catch(e){}
- try{if(window.ZXing){const hints=new Map();hints.set(ZXing.DecodeHintType.TRY_HARDER,true);const rd=new ZXing.BrowserMultiFormatReader(hints);const res=await rd.decodeFromImageUrl(url);return found(res.getText())}}catch(e){}
+ try{const r=getZX();if(r){const im=new Image();im.src=url;await im.decode();const w=Math.min(im.naturalWidth,1600),h=Math.round(im.naturalHeight*w/im.naturalWidth);cv.width=w;cv.height=h;cx.drawImage(im,0,0,w,h);const res=r.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv))));r.reset();if(res)return found(res.getText())}}catch(e){}
  say("No he podido leer un código en la foto. Acércate más, con buena luz, o escribe la referencia que ves en la etiqueta.")}
-let stream=null,ctrl=null,timer=null;
-function stopCam(){clearInterval(timer);timer=null;try{ctrl&&ctrl.stop()}catch(e){}ctrl=null;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("#camwrap").hidden=true}
-function hit(code){stopCam();try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}found(code)}
-async function live(){if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){return say("Este navegador no deja usar la cámara en directo aquí. Usa <b>Hacer una foto de la etiqueta</b>.")}
- const v=$("#vid");say("Apunta al código de barras de la etiqueta…");$("#camwrap").hidden=false;
+let stream=null,timer=null,scanning=false,bd=null,zx=null;const cv=document.createElement("canvas"),cx=cv.getContext("2d",{willReadFrequently:true});
+function stopCam(){scanning=false;clearTimeout(timer);timer=null;const v=$("#vid");try{v.pause()}catch(e){}if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}v.srcObject=null;$("#camwrap").hidden=true}
+function again(){return ` <button class="ghost" type="button" data-again style="margin-top:8px;width:100%">Escanear otra etiqueta</button>`}
+function hit(code){if(!scanning)return;stopCam();try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}found(code);$("#msg").insertAdjacentHTML("beforeend",again());$("#msg").hidden=false}
+async function getDetector(){if(bd!==null)return bd;bd=false;try{if("BarcodeDetector" in window){const f=await BarcodeDetector.getSupportedFormats();if(f&&f.length)bd=new BarcodeDetector({formats:f})}}catch(e){bd=false}return bd}
+function getZX(){if(zx)return zx;if(!window.ZXing)return null;const h=new Map(),F=ZXing.BarcodeFormat;h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS,[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128,F.CODE_39,F.CODE_93,F.ITF,F.QR_CODE,F.DATA_MATRIX]);h.set(ZXing.DecodeHintType.TRY_HARDER,true);zx=new ZXing.MultiFormatReader();zx.setHints(h);return zx}
+async function tick(){if(!scanning)return;const v=$("#vid");try{if(v.readyState>=2&&v.videoWidth){const d=await getDetector();if(d){const r=await d.detect(v);if(r.length)return hit(r[0].rawValue)}else{const r=getZX();if(r){const w=Math.min(v.videoWidth,1280),h=Math.round(v.videoHeight*w/v.videoWidth);cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);try{const bm=new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(cv)));const res=r.decode(bm);if(res)return hit(res.getText())}catch(e){}finally{try{r.reset()}catch(e){}}}}}}catch(e){}
+ if(scanning)timer=setTimeout(tick,200)}
+async function live(){stopCam();if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){return say("Este navegador no deja usar la cámara en directo aquí. Usa <b>Hacer una foto de la etiqueta</b>.")}
+ const v=$("#vid");v.setAttribute("playsinline","");v.muted=true;say("Apunta al código de barras de la etiqueta…");$("#camwrap").hidden=false;
  try{
-  if("BarcodeDetector" in window){
-   stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280}},audio:false});
-   v.srcObject=stream;await v.play();const bd=new BarcodeDetector();
-   timer=setInterval(async()=>{try{const r=await bd.detect(v);if(r.length)hit(r[0].rawValue)}catch(e){}},250);
-  }else if(window.ZXing){
-   const hints=new Map();hints.set(ZXing.DecodeHintType.TRY_HARDER,true);const rd=new ZXing.BrowserMultiFormatReader(hints,250);
-   ctrl={stop:()=>rd.reset()};
-   await rd.decodeFromConstraints({video:{facingMode:{ideal:"environment"}},audio:false},v,(res)=>{if(res)hit(res.getText())});
-  }else throw new Error("nolib");
- }catch(e){stopCam();say("No he podido abrir la cámara en directo"+(e&&e.name==="NotAllowedError"?" (permiso denegado o bloqueado por la página)":"")+". Usa <b>Hacer una foto de la etiqueta</b>: también lee el código.")}}
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});
+  v.srcObject=stream;await v.play();scanning=true;tick();
+ }catch(e){const n=e&&e.name;stopCam();say("No he podido abrir la cámara"+(n==="NotAllowedError"?": falta el permiso de cámara. Revísalo en los ajustes del navegador para esta web.":n==="NotReadableError"?": otra app o pestaña la está usando. Ciérrala y vuelve a intentarlo.":" ("+esc(n||"error")+").")+" También puedes usar <b>Hacer una foto de la etiqueta</b>."+again())}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCam()});addEventListener("pagehide",stopCam);
 $("#live").addEventListener("click",live);
+$("#msg").addEventListener("click",e=>{if(e.target.closest("[data-again]"))live()});
 $("#stop").addEventListener("click",()=>{stopCam();say("")});
 $("#cam").addEventListener("change",e=>{const f=e.target.files[0];if(f)decode(f);e.target.value=""});
 $("#q").addEventListener("input",()=>{list();const d=byRef($("#q").value);if(d&&refFrom($("#q").value))show(d.id,$("#q").value.trim())});
